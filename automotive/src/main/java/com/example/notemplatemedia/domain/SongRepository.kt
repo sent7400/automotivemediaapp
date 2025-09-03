@@ -15,8 +15,6 @@
  */
 package com.example.notemplatemedia.domain
 
-import com.example.notemplatemedia.domain.Playlist
-
 interface SongRepository {
     fun retrievePlaylist(): Playlist
 }

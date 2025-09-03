@@ -19,6 +19,7 @@ import android.app.PendingIntent
 import android.os.Bundle
 import android.support.v4.media.MediaBrowserCompat
 import android.support.v4.media.session.MediaSessionCompat
+import android.support.v4.media.session.PlaybackStateCompat
 import androidx.media.MediaBrowserServiceCompat
 import androidx.media.utils.MediaConstants
 import com.example.notemplatemedia.common.utils.ResourceUriUtil
@@ -26,7 +27,6 @@ import com.example.notemplatemedia.dataaccess.PlaylistFactory
 import com.example.notemplatemedia.dataaccess.SongRepositoryImpl
 import com.example.notemplatemedia.domain.SongRepository
 import com.google.android.exoplayer2.C
-import com.google.android.exoplayer2.ExoPlayer
 import com.google.android.exoplayer2.Player
 import com.google.android.exoplayer2.SimpleExoPlayer
 import com.google.android.exoplayer2.audio.AudioAttributes

@@ -41,6 +41,45 @@ class PlaylistFactory(
             mediaArtUri = resourceUriUtil.getUriFor(R.drawable.abba_album_art).toString(),
             mediaUri = resourceUriUtil.getUriFor(R.raw.test_audio_track).toString(),
             artist = context.getString(R.string.sample_artist_name),
+        ),
+        Song(
+            id = "song_1",
+            title = "Kesariya",
+            subtitle = "From Brahmastra",
+            description = "Melodious romantic track from Brahmastra",
+            mediaArtUri = resourceUriUtil.getUriFor(R.drawable.abba_album_art).toString(),
+            mediaUri = resourceUriUtil.getUriFor(R.raw.kesariya).toString(),
+            artist = "Arijit Singh"
+        ),
+        Song(
+            id = "song_2",
+            title = "Ranjha",
+            subtitle = "From Shershaah",
+            description = "Emotional ballad from Shershaah",
+            mediaArtUri = resourceUriUtil.getUriFor(R.drawable.abba_album_art).toString(),
+            mediaUri = resourceUriUtil.getUriFor(R.raw.ranjha).toString(),
+            artist = "B Praak"
         )
     )
+//    val bollywoodSongs = listOf(
+//        Song(
+//            id = "song_1",
+//            title = "Kesariya",
+//            subtitle = "From Brahmastra",
+//            description = "Melodious romantic track from Brahmastra",
+//            mediaArtUri = resourceUriUtil.getUriFor(R.drawable.brahmastra_album_art).toString(),
+//            mediaUri = "https://example.com/media/kesariya.mp3",
+//            artist = "Arijit Singh"
+//        ),
+//        Song(
+//            id = "song_2",
+//            title = "Ranjha",
+//            subtitle = "From Shershaah",
+//            description = "Emotional ballad from Shershaah",
+//            mediaArtUri = resourceUriUtil.getUriFor(R.drawable.shershaah_album_art).toString(),
+//            mediaUri = "https://example.com/media/ranjha.mp3",
+//            artist = "B Praak"
+//        )
+//    )
+
 }
