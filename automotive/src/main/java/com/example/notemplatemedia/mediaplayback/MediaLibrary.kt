@@ -20,14 +20,6 @@ import com.example.notemplatemedia.domain.Playlist
 import com.example.notemplatemedia.domain.SongRepository
 
 
-/**
- * Represents the library to browse media in. The structure is as follows:
- * [Root/]: Playlist Root
- *    |
- *    |__ Song 1
- *    |
- *    |__ Song 2
- */
 class MediaLibrary(mediaItemFactory: MediaItemFactory, songRepository: SongRepository) {
     private val playlist: Playlist = songRepository.retrievePlaylist()
     private val library = mutableMapOf<String, List<MediaMetadataCompat>>()

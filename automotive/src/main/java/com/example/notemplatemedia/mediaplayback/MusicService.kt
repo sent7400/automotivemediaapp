@@ -21,19 +21,42 @@ import android.support.v4.media.MediaBrowserCompat
 import android.support.v4.media.session.MediaSessionCompat
 import androidx.media.MediaBrowserServiceCompat
 import androidx.media.utils.MediaConstants
+import com.example.notemplatemedia.common.utils.ResourceUriUtil
+import com.example.notemplatemedia.dataaccess.PlaylistFactory
+import com.example.notemplatemedia.dataaccess.SongRepositoryImpl
+import com.example.notemplatemedia.domain.SongRepository
+import com.google.android.exoplayer2.C
+import com.google.android.exoplayer2.ExoPlayer
 import com.google.android.exoplayer2.Player
+import com.google.android.exoplayer2.SimpleExoPlayer
+import com.google.android.exoplayer2.audio.AudioAttributes
 import com.google.android.exoplayer2.ext.mediasession.MediaSessionConnector
-import org.koin.android.ext.android.inject
-import org.koin.core.parameter.parametersOf
 
 class MusicService : MediaBrowserServiceCompat() {
-    private val mediaLibrary: MediaLibrary by inject()
-    private val mediaPlayer: Player by inject { parametersOf(this) }
-    private val mediaSession: MediaSessionCompat by inject { parametersOf(this) }
+    private var mediaLibrary: MediaLibrary? = null
+    private var mediaItemFactory: MediaItemFactory? = null
+    private var songRepository: SongRepository? = null
+    private var playlistFactory: PlaylistFactory? = null
+    private var resourceUriUtil: ResourceUriUtil? = null
+    private var mediaPlayer: Player? = null
+    private var mediaSession: MediaSessionCompat? = null
     private lateinit var mediaSessionConnector: MediaSessionConnector
 
     override fun onCreate() {
         super.onCreate()
+        mediaSession = MediaSessionCompat(this, "MusicService")
+        mediaPlayer = SimpleExoPlayer.Builder(this).build().apply {
+            setAudioAttributes(
+                AudioAttributes.Builder()
+                .setContentType(C.CONTENT_TYPE_MUSIC)
+                .setUsage(C.USAGE_MEDIA)
+                .build(), true)
+        }
+        resourceUriUtil = ResourceUriUtil(context = applicationContext)
+        playlistFactory = PlaylistFactory(context = applicationContext, resourceUriUtil = resourceUriUtil!!)
+        songRepository = SongRepositoryImpl(playlistFactory = playlistFactory!!)
+        mediaItemFactory = MediaItemFactory(context = applicationContext)
+        mediaLibrary = MediaLibrary(mediaItemFactory!!, songRepository!!)
 
         // Build a PendingIntent that can be used to launch the UI.
         val sessionActivityPendingIntent =
@@ -41,23 +64,23 @@ class MusicService : MediaBrowserServiceCompat() {
                     PendingIntent.getActivity(this, 0, sessionIntent, 0)
                 }
 
-        mediaSession.setSessionActivity(sessionActivityPendingIntent)
-        mediaSession.isActive = true
+        mediaSession!!.setSessionActivity(sessionActivityPendingIntent)
+        mediaSession!!.isActive = true
 
-        mediaSessionConnector = MediaSessionConnector(mediaSession)
+        mediaSessionConnector = MediaSessionConnector(mediaSession!!)
         mediaSessionConnector.setPlayer(mediaPlayer)
-        mediaSessionConnector.setPlaybackPreparer(PlaybackPreparer(mediaPlayer, mediaLibrary))
-        sessionToken = mediaSession.sessionToken
+        mediaSessionConnector.setPlaybackPreparer(PlaybackPreparer(mediaPlayer!!, mediaLibrary!!))
+        sessionToken = mediaSession!!.sessionToken
         println("media session created with token: $sessionToken")
     }
 
     override fun onDestroy() {
         println("service destroyed!")
-        mediaSession.run {
+        mediaSession?.run {
             isActive = false
             release()
         }
-        mediaPlayer.release()
+        mediaPlayer?.release()
     }
 
     override fun onGetRoot(
@@ -88,7 +111,7 @@ class MusicService : MediaBrowserServiceCompat() {
         parentId: String,
         result: Result<List<MediaBrowserCompat.MediaItem>>
     ) {
-        val mediaItems = mediaLibrary.getPlaylistById(parentId)?.map { it.toMediaItem() }
+        val mediaItems = mediaLibrary?.getPlaylistById(parentId)?.map { it.toMediaItem() }
         result.sendResult(mediaItems)
     }
 }

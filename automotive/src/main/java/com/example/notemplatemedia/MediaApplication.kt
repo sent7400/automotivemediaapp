@@ -16,11 +16,9 @@
 package com.example.notemplatemedia
 
 import android.app.Application
-import com.example.notemplatemedia.common.DependencyBootstrapper
 
 class MediaApplication : Application() {
     override fun onCreate() {
         super.onCreate()
-        DependencyBootstrapper.bootstrap(this)
     }
 }

@@ -47,6 +47,4 @@ dependencies {
     api ("com.google.android.exoplayer:exoplayer-ui:2.15.1")
     api ("com.google.android.exoplayer:extension-mediasession:2.15.1")
 
-    implementation ("io.insert-koin:koin-core:3.1.2")
-    implementation ("io.insert-koin:koin-android:3.5.6")
 }
